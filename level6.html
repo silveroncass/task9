@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 6 - Web Dev Mini-Quest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: none;
+        }
+        
+        .card-title {
+            color: #fa709a;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        
+        .card-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border: none;
+            color: #333;
+        }
+        
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .storage-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .door-btn {
+            width: 100px;
+            height: 100px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        #resultMessage {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+        
+        .success-msg {
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .error-msg {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h5 class="card-title">Level 6 - Conditionals</h5>
+                        <p class="card-text">Choose wisely! Only one door leads to success. Click a door to see if you chose correctly.</p>
+                        
+                        <div class="storage-section">
+                            <h5 class="text-center mb-3">🚪 Choose Your Door</h5>
+                            <div class="d-flex gap-2 justify-content-center mb-3">
+                                <button class="btn btn-outline-primary btn-lg door-btn" onclick="checkDoor(1)">Door 1</button>
+                                <button class="btn btn-outline-primary btn-lg door-btn" onclick="checkDoor(2)">Door 2</button>
+                                <button class="btn btn-outline-primary btn-lg door-btn" onclick="checkDoor(3)">Door 3</button>
+                            </div>
+                            <div id="resultMessage" style="display: none;"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="level5.html" class="btn btn-secondary">Back</a>
+                            <a href="level1.html" class="btn btn-primary">Restart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const correctDoor = 2; // Door 2 is the correct door
+        
+        function checkDoor(doorNumber) {
+            const resultMessage = document.getElementById('resultMessage');
+            
+            // Use if/else conditionals to check the selection
+            if (doorNumber === correctDoor) {
+                // Success!
+                resultMessage.className = 'success-msg';
+                resultMessage.innerHTML = '✅ Success! You chose the correct door!<br>🎉 Congratulations!';
+            } else {
+                // Wrong door
+                resultMessage.className = 'error-msg';
+                resultMessage.innerHTML = '❌ Wrong door! Try again!<br>💡 Hint: Try a different door.';
+            }
+            
+            resultMessage.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

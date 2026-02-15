@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 4 - Web Dev Mini-Quest</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: none;
+        }
+        
+        .card-title {
+            color: #4facfe;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        
+        .card-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+        }
+        
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: #28a745;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h5 class="card-title">Level 4 - Form Validation</h5>
+                        <p class="card-text">Forms are essential for user input. Try submitting the form with invalid data!</p>
+                        
+                        <div class="form-section">
+                            <form id="validationForm" novalidate>
+                                <div class="mb-3">
+                                    <label for="nameInput" class="form-label">Enter Your Name</label>
+                                    <input type="text" class="form-control" id="nameInput" placeholder="Your name here...">
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Submit</button>
+                                <div class="error-message" id="errorMessage">❌ Please enter your name!</div>
+                                <div class="success-message" id="successMessage">✅ Success! Welcome, <span id="displayName"></span>!</div>
+                            </form>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="level3.html" class="btn btn-secondary">Back</a>
+                            <a href="level5.html" class="btn btn-primary">Next</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('validationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('nameInput');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const displayName = document.getElementById('displayName');
+            
+            // Reset messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            nameInput.classList.remove('is-invalid', 'is-valid');
+            
+            // Check if name is empty
+            if (nameInput.value.trim() === '') {
+                // Show red error message
+                errorMessage.style.display = 'block';
+                nameInput.classList.add('is-invalid');
+            } else {
+                // Show green success message
+                displayName.textContent = nameInput.value.trim();
+                successMessage.style.display = 'block';
+                nameInput.classList.add('is-valid');
+            }
+        });
+    </script>
+</body>
+</html>
